@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySphere - Your Academic Partner</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables and Basic Setup */
+        :root {
+            --bg-color: #1a202c; /* Very Dark Blue/Gray */
+            --card-color: #2d3748; /* Dark Blue/Gray */
+            --border-color: #4a5568; /* Gray */
+            --text-primary: #edf2f7; /* Light Gray */
+            --text-secondary: #a0aec0; /* Medium Gray */
+            --accent-color: #4299e1; /* Blue */
+            --accent-color-hover: #3182ce; /* Darker Blue */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* Header & Navigation */
+        .main-header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--card-color);
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-color);
+            z-index: 1000;
+        }
+
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-links, .auth-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+        }
+        
+        .nav-links {
+            gap: 40px;
+        }
+        
+        .auth-links {
+            gap: 25px;
+        }
+
+        .nav-links a, .auth-links a {
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .auth-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        .auth-links .signup-btn {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 6px;
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .auth-links .signup-btn:hover {
+             background-color: var(--card-color);
+             border-color: var(--card-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero h1 .highlight {
+            color: var(--accent-color);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-top: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-bar {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 8px;
+            background-color: var(--card-color);
+        }
+
+        .search-bar input {
+            flex-grow: 1;
+            border: none;
+            background: transparent;
+            padding: 10px 20px;
+            font-size: 16px;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .search-bar button {
+            border: none;
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-bar button:hover {
+            background-color: var(--accent-color-hover);
+        }
+
+        /* Featured Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .resource-card {
+            background-color: var(--card-color);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .card-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-blue { background-color: #63b3ed; }
+        .dot-green { background-color: #68d391; }
+        .dot-yellow { background-color: #f6e05e; }
+        .dot-purple { background-color: #b794f4; }
+        
+        .resource-card h3 { font-size: 18px; font-weight: 600; }
+        .resource-card p { margin-top: 10px; color: var(--text-secondary); font-size: 14px; }
+
+        .resource-tag {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .tag-blue { background-color: rgba(66, 153, 225, 0.2); color: #63b3ed; }
+        .tag-green { background-color: rgba(72, 187, 120, 0.2); color: #68d391; }
+        .tag-yellow { background-color: rgba(214, 158, 46, 0.2); color: #f6e05e; }
+        .tag-purple { background-color: rgba(159, 122, 234, 0.2); color: #b794f4; }
+        
+        /* About, Careers, Contact Sections */
+        .text-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 40px auto 0;
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .input-field, .textarea-field {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .input-field:focus, .textarea-field:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.3);
+        }
+        .textarea-field {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-color);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .btn-submit:hover {
+            background-color: var(--accent-color-hover);
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--card-color);
+            padding: 60px 0 20px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-about, .footer-links {
+            flex: 1;
+            min-width: 200px;
+        }
+        .footer-about h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .footer-about p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        .footer-links h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        .footer-links a {
+            color: var(--text-secondary);
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        .social-links {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Media query for responsiveness */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 40px; }
+            .hero p { font-size: 16px; }
+            .footer-content { flex-direction: column; text-align: center; }
+            .social-links { justify-content: center; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <nav class="main-nav">
+                <a href="#" class="logo">StudySphere</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="D:\edu web\new\about.html">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <ul class="auth-links">
+                    <li><a href="D:\edu web\new\login.html">Login</a></li>
+                    <li><a href="D:\edu web\new\signup.html" class="signup-btn">Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Your Ultimate <span class="highlight">Academic</span> Partner</h1>
+                <p>Access thousands of notes, past papers, and mock tests. All the resources you need to succeed, in one place.</p>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for a subject, topic, or paper...">
+                    <button>Search</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-resources" id="resources">
+            <div class="container">
+                <h2 class="section-title">Featured Resources</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="card-header"><span class="card-dot dot-blue"></span><h3>Data Structures Notes</h3></div>
+                        <p>Comprehensive notes covering all major data structures and algorithms.</p>
+                        <span class="resource-tag tag-blue">Computer Science</span>
+                    </div>
+                    <div class="resource-card">
+                        <div class="card-header"><span class="card-dot dot-green"></span><h3>Mechanical PYQs</h3></div>
+                        <p>Previous year question papers from 2018 to 2023 for Mechanical Engg.</p>
+                        <span class="resource-tag tag-green">Mechanical</span>
+                    </div>
+                    <div class="resource-card">
+                        <div class="card-header"><span class="card-dot dot-yellow"></span><h3>Calculus Mock Test</h3></div>
+                        <p>Test your knowledge with our timed mock test on integral and differential calculus.</p>
+                        <span class="resource-tag tag-yellow">Mathematics</span>
+                    </div>
+                    <div class="resource-card">
+                        <div class="card-header"><span class="card-dot dot-purple"></span><h3>Physics Lab Manual</h3></div>
+                        <p>Detailed lab manual for 1st-year physics experiments and practicals.</p>
+                        <span class="resource-tag tag-purple">Physics</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        
+        
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <p class="text-content" style="margin-bottom: 0;">Have questions or feedback? We'd love to hear from you. Fill out the form below and we'll get back to you as soon as possible.</p>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email</label>
+                        <input type="email" id="contact-email" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="textarea-field" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h4>StudySphere</h4>
+                    <p>Your ultimate partner in achieving academic excellence. Access notes, papers, and tests all in one place.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                        <li><a href="D:\edu web\new\about.html">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="D:\edu web\new\privacy_policy.html">Privacy Policy</a></li>
+                        <li><a href="D:\edu web\new\tos.html">Terms of Service</a></li>
+                        <li><a href="D:\edu web\new\disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+                 <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#">Press Kit</a></li>
+                        <li><a href="#">Forum</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 StudySphere. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+

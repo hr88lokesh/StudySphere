@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - StudySphere</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables and Basic Setup */
+        :root {
+            --bg-color: #1a202c; /* Very Dark Blue/Gray */
+            --card-color: #2d3748; /* Dark Blue/Gray */
+            --border-color: #4a5568; /* Gray */
+            --text-primary: #edf2f7; /* Light Gray */
+            --text-secondary: #a0aec0; /* Medium Gray */
+            --accent-color: #4299e1; /* Blue */
+            --accent-color-hover: #3182ce; /* Darker Blue */
+            --error-color: #e53e3e; /* Red for errors */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent-color-hover);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .main-header {
+            padding: 20px 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        /* Main Sign Up Area */
+        .signup-main {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .signup-container {
+            background-color: var(--card-color);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            width: 100%;
+            text-align: center;
+        }
+
+        .signup-container h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .signup-container p {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        /* Form Styling */
+        .signup-form .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .signup-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .signup-form .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px; /* Slightly rounded corners */
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .signup-form .input-field:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.3);
+        }
+        
+        .signup-form .btn-signup {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-color);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .signup-form .btn-signup:hover {
+            background-color: var(--accent-color-hover);
+        }
+        
+        .login-link {
+            margin-top: 30px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Message Box for Interactivity */
+        #message-box {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 500;
+            display: none; /* Initially hidden */
+        }
+        
+        #message-box.error {
+            background-color: rgba(229, 62, 62, 0.2);
+            color: var(--error-color);
+        }
+
+        #message-box.success {
+             background-color: rgba(56, 161, 105, 0.2);
+             color: #38a169;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <a href="#" class="logo">StudySphere</a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="signup-main">
+        <div class="container">
+            <div class="signup-container">
+                <h1>Create an Account</h1>
+                <p>Join StudySphere to get started.</p>
+                
+                <form class="signup-form" id="signupForm">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="input-field" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" class="input-field" required>
+                    </div>
+                    <button type="submit" class="btn-signup">Create Account</button>
+                </form>
+
+                <div id="message-box"></div>
+
+                <div class="login-link">
+                    Already have an account? <a href="#">Log In</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const signupForm = document.getElementById('signupForm');
+        const fullNameInput = document.getElementById('fullname');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirm-password');
+        const messageBox = document.getElementById('message-box');
+
+        signupForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the form from actually submitting
+
+            const fullName = fullNameInput.value.trim();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+            const confirmPassword = confirmPasswordInput.value.trim();
+
+            // Simple validation
+            if (fullName === '' || email === '' || password === '' || confirmPassword === '') {
+                displayMessage('Please fill in all fields.', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                displayMessage('Passwords do not match. Please try again.', 'error');
+                return;
+            }
+
+            // Simulate API call
+            displayMessage('Creating your account...', 'success');
+            
+            setTimeout(() => {
+                // Simulate a successful sign up
+                displayMessage('Account created successfully! Redirecting...', 'success');
+                // You would typically redirect here, e.g., window.location.href = '/login';
+            }, 1500);
+        });
+        
+        function displayMessage(message, type) {
+            messageBox.textContent = message;
+            messageBox.className = type; // 'error' or 'success'
+            messageBox.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>

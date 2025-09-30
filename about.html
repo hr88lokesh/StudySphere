@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - StudySphere</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables and Basic Setup */
+        :root {
+            --bg-color: #1a202c; /* Very Dark Blue/Gray */
+            --card-color: #2d3748; /* Dark Blue/Gray */
+            --border-color: #4a5568; /* Gray */
+            --text-primary: #edf2f7; /* Light Gray */
+            --text-secondary: #a0aec0; /* Medium Gray */
+            --accent-color: #4299e1; /* Blue */
+            --accent-color-hover: #3182ce; /* Darker Blue */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .text-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        /* Header & Navigation */
+        .main-header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--card-color);
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-color);
+            z-index: 1000;
+        }
+
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-links, .auth-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+        }
+        
+        .nav-links {
+            gap: 40px;
+        }
+        
+        .auth-links {
+            gap: 25px;
+        }
+
+        .nav-links a, .auth-links a {
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .auth-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .auth-links .signup-btn {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 6px;
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .auth-links .signup-btn:hover {
+             background-color: var(--card-color);
+             border-color: var(--card-color);
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            padding-top: 80px;
+            padding-bottom: 40px;
+        }
+        .page-header h1 {
+            font-size: 48px;
+            font-weight: 800;
+        }
+        .page-header p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-top: 15px;
+        }
+        
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .team-member-card {
+            background-color: var(--card-color);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .team-member-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid var(--border-color);
+        }
+        .team-member-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .team-member-card .title {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+         .team-member-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--card-color);
+            padding: 60px 0 20px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-about, .footer-links {
+            flex: 1;
+            min-width: 200px;
+        }
+        .footer-about h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .footer-about p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        .footer-links h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        .footer-links a {
+            color: var(--text-secondary);
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        .social-links {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Media query for responsiveness */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .page-header h1 { font-size: 36px; }
+            .footer-content { flex-direction: column; text-align: center; }
+            .social-links { justify-content: center; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <nav class="main-nav">
+                <a href="#" class="logo">StudySphere</a>
+                <ul class="nav-links">
+                    <li><a href="signup.html">Home</a></li>
+                    <li><a href="signup.html#resources">Resources</a></li>
+                    <li><a href="#" class="active">About</a></li>
+                    <li><a href="signup.html#contact">Contact</a></li>
+                </ul>
+                <ul class="auth-links">
+                    <li><a href="#">Login</a></li>
+                    <li><a href="#" class="signup-btn">Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <header class="page-header">
+            <div class="container">
+                 <h1>About StudySphere</h1>
+                 <p>The story behind our mission to empower students everywhere.</p>
+            </div>
+        </header>
+
+        <section id="mission">
+            <div class="container">
+                <h2 class="section-title">Our Mission</h2>
+                <p class="text-content">
+                    Our mission is to democratize education by making high-quality academic resources universally accessible. We believe that every student, regardless of their background, deserves the tools to succeed. StudySphere is designed to be a collaborative and supportive ecosystem where learning thrives.
+                </p>
+            </div>
+        </section>
+
+        <section id="story" style="background-color: var(--card-color);">
+            <div class="container">
+                <h2 class="section-title">Our Story</h2>
+                <p class="text-content">
+                    StudySphere began as a simple idea shared between three university friends. Frustrated by the scattered and often expensive nature of study materials, they envisioned a single, free platform where students could share notes, access past papers, and prepare for exams together. Late-night coding sessions and countless cups of coffee turned that vision into the StudySphere you see today—a growing community dedicated to collaborative learning.
+                </p>
+            </div>
+        </section>
+
+        <section id="team">
+            <div class="container">
+                <h2 class="section-title">Meet the Team</h2>
+                <div class="team-grid">
+                    <div class="team-member-card">
+                        <img src="https://placehold.co/120x120/4a5568/edf2f7?text=CEO" alt="Team Member 1">
+                        <h3>Alex Johnson</h3>
+                        <div class="title">Co-Founder & CEO</div>
+                        <p>The visionary leader who drives the mission of StudySphere forward.</p>
+                    </div>
+                    <div class="team-member-card">
+                        <img src="https://placehold.co/120x120/4a5568/edf2f7?text=CTO" alt="Team Member 2">
+                        <h3>Maria Garcia</h3>
+                        <div class="title">Co-Founder & CTO</div>
+                        <p>The technical genius behind our platform's robust architecture.</p>
+                    </div>
+                    <div class="team-member-card">
+                        <img src="https://placehold.co/120x120/4a5568/edf2f7?text=COO" alt="Team Member 3">
+                        <h3>Sam Chen</h3>
+                        <div class="title">Co-Founder & COO</div>
+                        <p>The operational mastermind ensuring everything runs smoothly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h4>StudySphere</h4>
+                    <p>Your ultimate partner in achieving academic excellence. Access notes, papers, and tests all in one place.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="signup.html">Home</a></li>
+                        <li><a href="signup.html#resources">Resources</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="signup.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+                 <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="signup.html#careers">Careers</a></li>
+                        <li><a href="#">Press Kit</a></li>
+                        <li><a href="#">Forum</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 StudySphere. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

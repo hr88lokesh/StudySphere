@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - StudySphere</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables and Basic Setup */
+        :root {
+            --bg-color: #1a202c; /* Very Dark Blue/Gray */
+            --card-color: #2d3748; /* Dark Blue/Gray */
+            --border-color: #4a5568; /* Gray */
+            --text-primary: #edf2f7; /* Light Gray */
+            --text-secondary: #a0aec0; /* Medium Gray */
+            --accent-color: #4299e1; /* Blue */
+            --accent-color-hover: #3182ce; /* Darker Blue */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        .main-header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--card-color);
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-color);
+            z-index: 1000;
+        }
+
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-links, .auth-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+        }
+        
+        .nav-links { gap: 40px; }
+        .auth-links { gap: 25px; }
+
+        .nav-links a, .auth-links a {
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover, .auth-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        .auth-links .signup-btn {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 6px;
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .auth-links .signup-btn:hover {
+             background-color: var(--card-color);
+             border-color: var(--card-color);
+        }
+        
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            padding: 80px 0 40px;
+        }
+        .page-header h1 {
+            font-size: 48px;
+            font-weight: 800;
+        }
+        .page-header p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-top: 15px;
+        }
+
+        /* Policy Content Styling */
+        .policy-content {
+            padding-bottom: 80px;
+        }
+        .policy-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--card-color);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .policy-section {
+            margin-bottom: 30px;
+        }
+        .policy-section h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+        .policy-section p, .policy-section ul {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        .policy-section ul {
+            list-style-position: inside;
+            padding-left: 10px;
+        }
+        .policy-section li {
+            margin-bottom: 10px;
+        }
+
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--card-color);
+            padding: 60px 0 20px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-about, .footer-links {
+            flex: 1;
+            min-width: 200px;
+        }
+        .footer-about h4 { font-size: 20px; margin-bottom: 15px; }
+        .footer-about p { color: var(--text-secondary); font-size: 14px; }
+        .footer-links h4 { font-size: 16px; margin-bottom: 15px; color: var(--text-primary); }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: var(--text-secondary); transition: color 0.3s; }
+        .footer-links a:hover { color: var(--accent-color); text-decoration: none; }
+        .social-links { margin-top: 20px; display: flex; gap: 15px; }
+        .social-links a { color: var(--text-secondary); font-size: 20px; transition: color 0.3s; }
+        .social-links a:hover { color: var(--accent-color); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid var(--border-color); color: var(--text-secondary); font-size: 14px; }
+
+        /* Media query for responsiveness */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .page-header h1 { font-size: 36px; }
+            .policy-container { padding: 25px; }
+            .footer-content { flex-direction: column; text-align: center; }
+            .social-links { justify-content: center; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <nav class="main-nav">
+                <a href="signup.html" class="logo">StudySphere</a>
+                <ul class="nav-links">
+                    <li><a href="signup.html">Home</a></li>
+                    <li><a href="signup.html#resources">Resources</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="signup.html#contact">Contact</a></li>
+                </ul>
+                <ul class="auth-links">
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html" class="signup-btn">Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <header class="page-header">
+            <div class="container">
+                 <h1>Privacy Policy</h1>
+                 <p>Last updated: September 30, 2025</p>
+            </div>
+        </header>
+
+        <section class="policy-content">
+            <div class="container">
+                <div class="policy-container">
+                    <div class="policy-section">
+                        <h2>1. Introduction</h2>
+                        <p>Welcome to StudySphere. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice, or our practices with regards to your personal information, please contact us at privacy@StudySphere.com.</p>
+                    </div>
+
+                    <div class="policy-section">
+                        <h2>2. Information We Collect</h2>
+                        <p>We collect personal information that you voluntarily provide to us when you register on the website, express an interest in obtaining information about us or our products and services, or otherwise when you contact us.</p>
+                        <p>The personal information that we collect depends on the context of your interactions with us and the website, the choices you make, and the products and features you use. The personal information we collect may include the following:</p>
+                        <ul>
+                            <li><strong>Personal Information Provided by You:</strong> Names, email addresses, passwords, and contact preferences.</li>
+                            <li><strong>Payment Data:</strong> We may collect data necessary to process your payment if you make purchases, such as your payment instrument number (such as a credit card number), and the security code associated with your payment instrument. All payment data is stored by our payment processor.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h2>3. How We Use Your Information</h2>
+                        <p>We use personal information collected via our website for a variety of business purposes described below. We process your personal information for these purposes in reliance on our legitimate business interests, in order to enter into or perform a contract with you, with your consent, and/or for compliance with our legal obligations.</p>
+                    </div>
+
+                    <div class="policy-section">
+                        <h2>4. Will Your Information Be Shared?</h2>
+                        <p>We only share information with your consent, to comply with laws, to provide you with services, to protect your rights, or to fulfill business obligations.</p>
+                    </div>
+
+                    <div class="policy-section">
+                        <h2>5. Data Security</h2>
+                        <p>We have implemented appropriate technical and organizational security measures designed to protect the security of any personal information we process. However, despite our safeguards and efforts to secure your information, no electronic transmission over the Internet or information storage technology can be guaranteed to be 100% secure.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h2>6. Your Privacy Rights</h2>
+                        <p>In some regions (like the European Economic Area), you have certain rights under applicable data protection laws. These may include the right (i) to request access and obtain a copy of your personal information, (ii) to request rectification or erasure; (iii) to restrict the processing of your personal information; and (iv) if applicable, to data portability.</p>
+                    </div>
+
+                    <div class="policy-section">
+                        <h2>7. Updates To This Notice</h2>
+                        <p>We may update this privacy notice from time to time. The updated version will be indicated by an updated "Revised" date and the updated version will be effective as soon as it is accessible. We encourage you to review this privacy notice frequently to be informed of how we are protecting your information.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h4>StudySphere</h4>
+                    <p>Your ultimate partner in achieving academic excellence. Access notes, papers, and tests all in one place.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="signup.html">Home</a></li>
+                        <li><a href="signup.html#resources">Resources</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="signup.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+                 <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="signup.html#careers">Careers</a></li>
+                        <li><a href="#">Press Kit</a></li>
+                        <li><a href="#">Forum</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 StudySphere. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
